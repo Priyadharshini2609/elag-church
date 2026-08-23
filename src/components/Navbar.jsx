@@ -1,7 +1,10 @@
 import churchLogo from "../assets/images/church-logo.jpeg";
 import { Link } from "react-router-dom";
+import { useState } from "react";
+
 
 function Navbar() {
+  const [isOpen, setIsOpen] = useState(false);
   return (
     <header className="w-full">
 
@@ -148,9 +151,26 @@ function Navbar() {
 
 
           {/* MOBILE BUTTON */}
-          <button className="rounded border border-white/30 px-5 py-3 text-base lg:hidden">
-            Menu
-          </button>
+          <button
+  onClick={() => setIsOpen(!isOpen)}
+  className="rounded border border-white/30 px-5 py-3 text-base lg:hidden"
+>
+  Menu
+</button>
+{isOpen && (
+  <div className="bg-black px-6 py-4 lg:hidden">
+    <div className="flex flex-col gap-4">
+      <Link to="/">Home</Link>
+      <Link to="/about">About</Link>
+      <Link to="/ministries">Ministries</Link>
+      <Link to="/services">Services</Link>
+      <Link to="/events">Events</Link>
+      <Link to="/sermons">Sermons</Link>
+      <Link to="/contact">Contact</Link>
+      <Link to="/prayer">Prayer</Link>
+    </div>
+  </div>
+)}
 
         </div>
 
